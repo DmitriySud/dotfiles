@@ -80,7 +80,7 @@ in
       '';
       settings = {
         "*.yandex.net" = {
-          "ForwardAgent" = "~/.skotty/sock/sudo.sock";
+          # "ForwardAgent" = "~/.skotty/sock/sudo.sock";
           "IdentityAgent" = "~/.skotty/sock/default.sock";
         };
 

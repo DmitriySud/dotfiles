@@ -4,6 +4,7 @@ vim.cmd('set runtimepath^=~/.vim runtimepath+=~/.vim/after')
 vim.cmd('let &packpath = &runtimepath')
 vim.cmd('source ~/.vimrc')
 
+require('settings.arcadia').setup()
 require('settings.plugins')
 
 vim.keymap.set('x', 'p', '"_dP', { noremap = true })
