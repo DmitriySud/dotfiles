@@ -63,6 +63,7 @@ in {
   imports = [
     ../home-desktop.nix
     ../../modules/codex
+    ../../modules/claude-code
     ../../modules/herdr
   ];
 
@@ -70,6 +71,7 @@ in {
   my.home-base.enableBrightness = true;
   my.firefox.proxy.enable = false;
   my.codex.enable = true;
+  my.claude-code.enable = true;
   my.herdr.enable = true;
 
   my.hyprland = {

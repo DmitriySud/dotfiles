@@ -94,6 +94,12 @@ in
           identityFile = "~/.ssh/id_ed25519_ya_cloud";
         };
 
+        "*.sourcecraft.dev" = {
+          user = "dyusudakov";
+          identityFile = "~/.ssh/id_ed25519_gh";
+          identitiesOnly = true;
+        };
+
         "github.com" = {
           user = "git";
           identityFile = "~/.ssh/id_ed25519_gh";
