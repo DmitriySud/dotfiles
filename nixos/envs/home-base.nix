@@ -95,7 +95,7 @@ in
         };
 
         "*.sourcecraft.dev" = {
-          user = "dyusudakov";
+          user = "git";
           identityFile = "~/.ssh/id_ed25519_gh";
           identitiesOnly = true;
         };

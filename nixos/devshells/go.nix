@@ -1,7 +1,8 @@
 { pkgs }:
 pkgs.mkShell {
-  name = "go-dev";
 
+  name = "go-dev";
+  hardeningDisable = [ "all" ];
   packages = with pkgs; [
     go
     gopls

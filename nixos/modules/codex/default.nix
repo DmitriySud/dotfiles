@@ -11,7 +11,8 @@ in
 
   config = lib.mkIf cfg.enable {
     home.packages = [
-      pkgsUnstable.codex
+      #pkgsUnstable.codex
+      codex
       pkgs.bubblewrap
     ];
     #home.file.".codex/config.toml".source = ./config.toml;

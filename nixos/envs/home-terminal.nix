@@ -25,6 +25,7 @@
       jq
       git
       tree
+      glow
     ];
   };
 }
