@@ -8,20 +8,19 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "codex";
-  version = "0.169.0";
+  version = "0.171.0";
 
   src = fetchurl {
     urls = [
       "https://releases.openai.com/codex/releases/${finalAttrs.version}/codex-package-x86_64-unknown-linux-musl.tar.gz"
       "https://github.com/openai/codex/releases/download/rust-v${finalAttrs.version}/codex-package-x86_64-unknown-linux-musl.tar.gz"
     ];
-    hash = "sha256:3b8ed091149cc63a59046b9f094bcfa21cdb4dda15ede441ce369bcee4a71ba0";
+    hash = "sha256:8391d67757496bfd14893eca6cbf0c96994bf2627566ff1f018f70600c9ef6b3";
   };
-
-  sourceRoot = ".";
 
   nativeBuildInputs = [ installShellFiles ];
 
+  dontUnpack = true;
   dontBuild = true;
   dontPatchELF = true;
   dontStrip = true;
@@ -30,12 +29,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p "$out"
-    cp -R bin codex-package.json codex-path codex-resources "$out/"
-    chmod 0755 \
-      "$out/bin/codex" \
-      "$out/bin/codex-code-mode-host" \
-      "$out/codex-path/rg" \
-      "$out/codex-resources/bwrap"
+    tar -xzf "$src" -C "$out"
 
     installShellCompletion --cmd codex \
       --bash <("$out/bin/codex" completion bash) \
@@ -47,6 +41,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
+  postInstallCheck = ''
+    "$out/codex-resources/bwrap" --version
+  '';
 
   meta = {
     description = "Lightweight coding agent that runs in your terminal";

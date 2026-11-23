@@ -1,4 +1,4 @@
-{ config, lib, pkgs, pkgsUnstable, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.my.codex;
@@ -11,8 +11,8 @@ in
 
   config = lib.mkIf cfg.enable {
     home.packages = [
-      #pkgsUnstable.codex
       codex
+      # The work laptop's AppArmor profile grants user namespaces to /nix/store/*/bin/bwrap.
       pkgs.bubblewrap
     ];
     #home.file.".codex/config.toml".source = ./config.toml;
