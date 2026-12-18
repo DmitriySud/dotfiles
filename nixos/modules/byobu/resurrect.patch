@@ -1,0 +1,58 @@
+--- a/scripts/save.sh
++++ b/scripts/save.sh
+@@ -197 +197,5 @@ dump_panes()
+-			full_command="$(pane_full_command $pane_pid)"
++			if [ "$pane_command" = codex ]; then
++				full_command="$(@resumeCommand@ "$pane_title")"
++			else
++				full_command=""
++			fi
+@@ -241 +245,5 @@ save_all()
+-	mkdir -p "$(resurrect_dir)"
++	umask 077
++	mkdir -p "$(resurrect_dir)" || return 1
++	# A manual save, detach, and the timer can all fire in the same second.
++	exec 9>"$(resurrect_dir)/.save.lock" || return 1
++	@flock@ 9 || return 1
+@@ -245 +253,6 @@ save_all()
+-	dump_state   >> "$resurrect_file_path"
++	dump_state   >> "$resurrect_file_path" || return 1
++	# A detach during server shutdown must not replace the last usable layout.
++	if ! tmux has-session 2>/dev/null || ! grep -q "^pane${d}" "$resurrect_file_path"; then
++		rm -f "$resurrect_file_path"
++		return 1
++	fi
+@@ -267 +280,4 @@ main()
+-	if supported_tmux_version_ok; then
++	if [ -n "$(get_tmux_option @byobu-restore-pending)" ]; then
++		show_output && display_message "Snapshot kept. Retry restore with prefix + Ctrl-R."
++		return 1
++	elif supported_tmux_version_ok; then
+--- a/scripts/helpers.sh
++++ b/scripts/helpers.sh
+@@ -108 +108 @@ resurrect_file_path()
+-		local timestamp="$(date +"%Y%m%dT%H%M%S")"
++		local timestamp="$(date +"%Y%m%dT%H%M%S-%N")"
+--- a/scripts/restore.sh
++++ b/scripts/restore.sh
+@@ -251 +251,4 @@ detect_if_restoring_from_scratch()
+-		restore_from_scratch_true
++		# The user may already be running a program while Arc mounts.
++		case "$(tmux list-panes -a -F '#{pane_current_command}')" in
++			bash|zsh|sh) restore_from_scratch_true ;;
++		esac
+@@ -368 +371,9 @@ main()
+-		start_spinner "Restoring..." "Tmux restore complete!"
++		# Keep the original snapshot until its working directories are ready.
++		exec 9>"$(resurrect_dir)/.save.lock" || return 1
++		@flock@ 9 || return 1
++		tmux set-option -gq @byobu-restore-pending on
++		if ! @restoreArc@ "$(last_resurrect_file)"; then
++			display_message "Arc mount failed. Snapshot kept. Retry with prefix + Ctrl-R." 15000
++			return 1
++		fi
++		start_spinner "Restoring..." "Tmux restore complete!"
+@@ -384 +395,2 @@ main()
+-		display_message "Tmux restore complete!"
++		tmux set-option -gu @byobu-restore-pending
++		display_message "Tmux restore complete!"

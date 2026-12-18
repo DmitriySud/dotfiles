@@ -70,6 +70,7 @@ in {
   my.home-base.git-email = "dmitriy.sudakov2001@gmail.com";
   my.home-base.enableBrightness = true;
   my.firefox.proxy.enable = false;
+  my.byobu.persistSessions = true;
   my.codex.enable = true;
   my.claude-code.enable = true;
   my.herdr.enable = true;
