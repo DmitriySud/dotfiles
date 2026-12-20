@@ -8,7 +8,7 @@
 let
   reviewPackages = pr-review.packages.${pkgs.stdenv.hostPlatform.system};
   reviewPlugin = reviewPackages.pr-review-nvim.override {
-    reviewModel = "gpt-6-sol";
+    reviewModel = "gpt-6.2-sol";
     reviewReasoningEffort = "xhigh";
   };
   reviewLauncher = reviewPackages.pr-review.override { plugin = reviewPlugin; };
