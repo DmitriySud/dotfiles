@@ -11,7 +11,12 @@
 
   my.home-base.git-email = "dmitriy.sudakov2001@yandex.ru";
   my.home-base.enableBrightness = true;
-  my.xkbPunct.enable = false;
+
+  my.keyboard.devices = {
+    builtin = "standard";
+    k02 = "ergohaven";
+    k03 = "ergohaven";
+  };
 
   my.hyprland = {
     enable = true;

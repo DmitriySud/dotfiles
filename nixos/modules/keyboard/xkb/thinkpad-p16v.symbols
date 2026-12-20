@@ -1,0 +1,36 @@
+include "level3(caps_switch)"
+
+replace key <RALT> { type = "TWO_LEVEL", [ period, comma ] };
+replace key <SPCE> { type = "SPACE_OR_COMMA", [ space, comma ] };
+
+// The displaced Russian letters are also available with Num Lock off.
+key <AD11> {
+    type[Group2] = "FOUR_LEVEL_ALPHABETIC",
+    symbols[Group2] = [ Cyrillic_zhe, Cyrillic_ZHE, Cyrillic_ha, Cyrillic_HA ]
+};
+key <AD12> {
+    type[Group2] = "FOUR_LEVEL_ALPHABETIC",
+    symbols[Group2] = [ Cyrillic_e, Cyrillic_E, Cyrillic_hardsign, Cyrillic_HARDSIGN ]
+};
+key <KP1> {
+    type[Group2] = "LETTER_OR_DIGIT",
+    symbols[Group2] = [ Cyrillic_ha, Cyrillic_HA, KP_1, KP_End ]
+};
+key <KP2> {
+    type[Group2] = "LETTER_OR_DIGIT",
+    symbols[Group2] = [ Cyrillic_hardsign, Cyrillic_HARDSIGN, KP_2, KP_Down ]
+};
+
+key <AD08> { [ i, I, equal, equal ], [ Cyrillic_sha, Cyrillic_SHA, equal, equal ] };
+key <AD09> { [ o, O, underscore, underscore ], [ Cyrillic_shcha, Cyrillic_SHCHA, underscore, underscore ] };
+key <AB08> { [ less, less, plus, plus ], [ Cyrillic_be, Cyrillic_BE, plus, plus ] };
+key <AB09> { [ greater, greater, minus, minus ], [ Cyrillic_yu, Cyrillic_YU, minus, minus ] };
+
+key <AC06> { type = "NAV", [ h, H, Left ],  [ Cyrillic_er, Cyrillic_ER, Left ] };
+key <AC07> { type = "NAV", [ j, J, Down ],  [ Cyrillic_o, Cyrillic_O, Down ] };
+key <AC08> { type = "NAV", [ k, K, Up ],    [ Cyrillic_el, Cyrillic_EL, Up ] };
+key <AC09> { type = "NAV", [ l, L, Right ], [ Cyrillic_de, Cyrillic_DE, Right ] };
+key <AD06> { type = "NAV", [ y, Y, Prior ], [ Cyrillic_en, Cyrillic_EN, Prior ] };
+key <AD07> { type = "NAV", [ u, U, Home ],  [ Cyrillic_ghe, Cyrillic_GHE, Home ] };
+key <AB06> { type = "NAV", [ n, N, Next ],  [ Cyrillic_te, Cyrillic_TE, Next ] };
+key <AB07> { type = "NAV", [ m, M, End ],   [ Cyrillic_softsign, Cyrillic_SOFTSIGN, End ] };

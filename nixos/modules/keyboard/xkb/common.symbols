@@ -1,0 +1,10 @@
+// Use the same punctuation in both languages. Keep the existing US group.
+key <AE02> { symbols[Group2] = [ 2, at ] };
+key <AE03> { symbols[Group2] = [ 3, numbersign ] };
+key <AE04> { symbols[Group2] = [ 4, dollar ] };
+key <AE06> { symbols[Group2] = [ 6, asciicircum ] };
+key <AE07> { symbols[Group2] = [ 7, ampersand ] };
+key <AC10> { symbols[Group2] = [ semicolon, colon ] };
+key <AC11> { symbols[Group2] = [ apostrophe, quotedbl ] };
+key <AB10> { symbols[Group2] = [ slash, question ] };
+key <BKSL> { symbols[Group2] = [ backslash, bar ] };

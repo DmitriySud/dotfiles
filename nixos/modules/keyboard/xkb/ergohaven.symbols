@@ -1,0 +1,11 @@
+// K:02 and K:03 send keypad codes on tap. Their firmware handles holds.
+key <KPDL> {
+    type[Group1] = "TWO_LEVEL", symbols[Group1] = [ period, comma ],
+    type[Group2] = "TWO_LEVEL", symbols[Group2] = [ period, comma ]
+};
+key <KP1> { [ NoSymbol, NoSymbol ], [ Cyrillic_ha, Cyrillic_HA ] };
+key <KP2> { [ NoSymbol, NoSymbol ], [ Cyrillic_hardsign, Cyrillic_HARDSIGN ] };
+key <AD11> { symbols[Group2] = [ Cyrillic_zhe, Cyrillic_ZHE ] };
+key <AD12> { symbols[Group2] = [ Cyrillic_e, Cyrillic_E ] };
+key <AB08> { symbols[Group1] = [ less, less ] };
+key <AB09> { symbols[Group1] = [ greater, greater ] };

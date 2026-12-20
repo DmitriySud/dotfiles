@@ -1,0 +1,20 @@
+// Keep Shift visible to applications when selecting with the arrows.
+type "NAV" {
+    modifiers = Shift+LevelThree;
+    map[Shift] = Level2;
+    map[LevelThree] = Level3;
+    map[Shift+LevelThree] = Level3;
+    preserve[Shift+LevelThree] = Shift;
+};
+
+type "SPACE_OR_COMMA" {
+    modifiers = LevelThree;
+    map[LevelThree] = Level2;
+};
+
+type "LETTER_OR_DIGIT" {
+    modifiers = Shift+NumLock;
+    map[Shift] = Level2;
+    map[NumLock] = Level3;
+    map[Shift+NumLock] = Level4;
+};

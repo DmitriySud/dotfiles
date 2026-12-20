@@ -14,7 +14,7 @@ with lib;
     ../modules/alacritty
     ../modules/hyprland
     ../modules/mermaid-viewer
-    ../modules/xkb
+    ../modules/keyboard
     ../modules/incy
     ../modules/shadowsocks/shadowsocks.nix
     ../modules/passes/wofi-searcher.nix

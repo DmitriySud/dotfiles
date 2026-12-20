@@ -31,12 +31,29 @@ let
   groupWorkspaceScript = ".config/hypr/scripts/group-workspace.sh";
   groupWorkspaceScriptPath = "~/${groupWorkspaceScript}";
 
-  xkbConfig = if config.my.xkbPunct.enable then ''
-      kb_file = "${config.my.xkbPunct.kbFile}",
-  '' else ''
-      kb_layout = "us,ru",
-      kb_options = "grp:caps_toggle",
-  '';
+  keyboard = config.my.keyboard;
+  # Ergohaven exposes two keyboard interfaces as well as separate media controls.
+  keyboardNames = {
+    builtin = [ "at-translated-set-2-keyboard" ];
+    k02 = [
+      "ergohaven-k:02"
+      "ergohaven-k:02-keyboard"
+    ];
+    k03 = [
+      "ergohaven-k:03-pro-65mm"
+      "ergohaven-k:03-pro-65mm-keyboard"
+    ];
+  }
+  // cfg.keyboardDevices;
+
+  namesFor =
+    id:
+    keyboardNames.${id}
+      or (throw "Unknown keyboard '${id}'. Set my.hyprland.keyboardDevices.${id} in home.nix.");
+
+  thinkpadNames = lib.concatMap namesFor (
+    lib.attrNames (lib.filterAttrs (_: mapName: mapName == "thinkpad-p16v") keyboard.devices)
+  );
 
   vpn-switch-wrapper = 
     pkgs.writeShellScriptBin "vpn-switch" ''
@@ -69,6 +86,13 @@ in
 {
   options.my.hyprland = {
     enable = lib.mkEnableOption "Hyprland stack";
+
+    keyboardDevices = lib.mkOption {
+      type = lib.types.attrsOf (lib.types.nonEmptyListOf lib.types.str);
+      default = { };
+      example.builtin = [ "at-translated-set-2-keyboard" ];
+      description = "Override the Hyprland names for logical keyboards in my.keyboard.devices.";
+    };
 
     monitors = lib.mkOption {
       type = lib.types.str;
@@ -127,6 +151,21 @@ in
       systemd.enable = true;
       xwayland.enable = true;
       plugins = hyprPlugins;
+
+      settings = {
+        config.input = {
+          kb_file = "${keyboard.files.default}";
+          follow_mouse = 1;
+          touchpad.natural_scroll = false;
+        };
+        device = lib.concatMap (
+          id:
+          map (name: {
+            inherit name;
+            kb_file = "${keyboard.files.devices.${id}}";
+          }) (namesFor id)
+        ) (lib.attrNames keyboard.devices);
+      };
 
       extraConfig = ''
         hl.on("hyprland.start", function ()
@@ -190,8 +229,22 @@ in
         hl.bind(mod .. " + SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only --freeze"))
         hl.bind(mod .. " + v", hl.dsp.exec_cmd("vpn-switch 'YTeamVPN'"))
         hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m window"))
-        hl.bind("CTRL + ALT + 1", hl.dsp.exec_cmd("hyprctl switchxkblayout all 0"))
-        hl.bind("CTRL + ALT + 2", hl.dsp.exec_cmd("hyprctl switchxkblayout all 1"))
+
+        local thinkpadNames = ${lib.generators.toLua { } thinkpadNames}
+        local function bindLayout(shortcut, layerKey, group)
+            local command = "hyprctl switchxkblayout all " .. group
+            hl.bind(shortcut, hl.dsp.exec_cmd(command))
+            if #thinkpadNames > 0 then
+                hl.bind(layerKey, hl.dsp.exec_cmd(command), {
+                    device = { inclusive = true, list = thinkpadNames },
+                })
+            end
+        end
+
+        -- Holding Caps activates Mod5. Match physical P and ; in both layouts.
+        bindLayout("CTRL + ALT + 1", "MOD5 + code:33", 0)
+        bindLayout("CTRL + ALT + 2", "MOD5 + code:47", 1)
+
         hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("pactl -- set-sink-volume 0 -10%"))
         hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("pactl -- set-sink-volume 0 +10%"))
         hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pactl -- set-sink-mute 0 toggle"))
@@ -230,13 +283,6 @@ in
                 gaps_in = 2,
                 gaps_out = 5,
             },
-            input = {
-                touchpad = {
-                    natural_scroll = false,
-                },
-                follow_mouse = 1,
-                ${xkbConfig}
-            },
         })
       '';
     };
@@ -245,10 +291,6 @@ in
       XDG_CURRENT_DESKTOP = "Hyprland";
       XDG_SESSION_TYPE = "wayland";
       NIXOS_OZONE_WL = "1";
-    };
-
-    systemd.user.sessionVariables = {
-      XKB_CONFIG_EXTRA_PATH = config.my.xkbPunct.xkbExtraPath;
     };
   };
 }

@@ -75,6 +75,12 @@ in {
   my.claude-code.enable = true;
   my.herdr.enable = true;
 
+  my.keyboard.devices = {
+    builtin = "thinkpad-p16v";
+    k02 = "ergohaven";
+    k03 = "ergohaven";
+  };
+
   my.hyprland = {
     enable = true;
     hyprlock.enable = false;
