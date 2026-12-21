@@ -36,12 +36,6 @@ let
       done
     '';
 
-
-  switch-layout-and-lock-wrapper = 
-    pkgs.writeShellScriptBin "lock" ''
-      hyprctl switchxkblayout all 0 && swaylock --image "$HOME/repos/dotfiles/pictures/lockscreen.png"
-    '';
-
   ## not working; need to rewrite to lua
   lid-open-wrapper = 
     pkgs.writeShellScriptBin "lid-open" ''
@@ -83,7 +77,7 @@ in {
 
   my.hyprland = {
     enable = true;
-    hyprlock.enable = false;
+    lock.backend = lib.mkIf (!config.submoduleSupport.enable) "swaylock";
 
     monitors = ''
       hl.monitor({
@@ -165,7 +159,6 @@ in {
   };
 
   home.packages = [
-    switch-layout-and-lock-wrapper 
     ssh-devmachine-wrapper
     pkgs.zoom-us
 

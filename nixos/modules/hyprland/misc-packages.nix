@@ -14,7 +14,6 @@ in
       waybar
       wofi
       hypridle
-      #hyprlock
       hyprpaper
       hyprshot
       wl-clipboard

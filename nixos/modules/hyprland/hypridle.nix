@@ -57,7 +57,9 @@ in
       enable = true;
       settings = {
         general = {
-          lock_cmd = "pidof swaylock || lock";
+          lock_cmd = cfg.lock.command;
+          # Wait for the session lock notification even when the locker is wrapped.
+          inhibit_sleep = 3;
           before_sleep_cmd = "loginctl lock-session";
           after_sleep_cmd = dpms "enable";
         };

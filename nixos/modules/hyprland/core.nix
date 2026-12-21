@@ -7,10 +7,6 @@
 
 let
   cfg = config.my.hyprland;
-  hyprPlugins =
-    lib.optional cfg.hypridle.enable pkgs.hypridle
-    ++ lib.optional cfg.hyprpaper.enable pkgs.hyprpaper
-    ++ lib.optional cfg.hyprlock.enable pkgs.hyprlock;
 
   brightnessControlBinds = lib.optionalString cfg.enableBrightness ''
     hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 10%-"))
@@ -150,7 +146,6 @@ in
       enable = true;
       systemd.enable = true;
       xwayland.enable = true;
-      plugins = hyprPlugins;
 
       settings = {
         config.input = {
@@ -184,7 +179,7 @@ in
         hl.bind(mod .. " + Q", hl.dsp.window.close())
         hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
         hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
-        hl.bind(mod .. " + SHIFT + I", hl.dsp.exec_cmd("lock"))
+        hl.bind(mod .. " + SHIFT + I", hl.dsp.exec_cmd("${cfg.lock.command}"))
         hl.bind(mod .. " + h", hl.dsp.focus({ direction = "left" }))
         hl.bind(mod .. " + l", hl.dsp.focus({ direction = "right" }))
         hl.bind(mod .. " + k", hl.dsp.focus({ direction = "up" }))

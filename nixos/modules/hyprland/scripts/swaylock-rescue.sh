@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Recover from Hyprland's crashed-locker screen using the apt-installed swaylock.
-# Log into another TTY as your desktop user, then run: ~/swaylock-rescue
+# Log into another TTY as your desktop user and run ~/.config/hypr/scripts/swaylock-rescue.sh
 # Optional argument: a Hyprland instance index or ID (default: 0).
 # List instances with: hyprctl instances
 # Supports both the Lua and older hyprlang command interfaces.
@@ -11,7 +11,7 @@ set -euo pipefail
 die() { printf '%s\n' "$*" >&2; exit 1; }
 
 (( EUID != 0 )) || die 'Log in as your desktop user and run without sudo.'
-(( $# <= 1 )) || die 'Usage: swaylock-rescue [instance-index-or-id]'
+(( $# <= 1 )) || die 'Usage: swaylock-rescue.sh [instance-index-or-id]'
 
 # A TTY shell may not have loaded the Nix profile into PATH.
 export PATH="$PATH:$HOME/.nix-profile/bin:$HOME/.local/state/nix/profile/bin"

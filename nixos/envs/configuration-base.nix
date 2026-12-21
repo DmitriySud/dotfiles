@@ -117,13 +117,6 @@
   services.gnome.gcr-ssh-agent.enable = true;
   # programs.ssh.askPassword = "${pkgs.gcr_4}/libexec/gcr4-ssh-askpass";
 
-  systemd.services."lock-on-sleep" = {
-    description = "Lock screen on sleep";
-    wantedBy = [ "sleep.target" ];
-    before = [ "sleep.target" ];
-    serviceConfig.ExecStart = "${pkgs.hyprlock}/bin/hyprlock";
-  };
-
   services.logind = {
     settings = {
       Login.HandleLidSwitchDocked = "ignore";
