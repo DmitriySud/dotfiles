@@ -98,8 +98,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1795167091,
-        "narHash": "sha256-OXKUBPFDNH9HK7YbymebVpdj6sycW+Zmk9J191Vp1nM=",
+        "lastModified": 1797945600,
+        "narHash": "sha256-jqzcuxXgsKAjjk6VnQi/oI1j34GDcYYn7WTq74k7l48=",
         "path": "/home/dyusudakov/repos/pr-review.nvim",
         "type": "path"
       },

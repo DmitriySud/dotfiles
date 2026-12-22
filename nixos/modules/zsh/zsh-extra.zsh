@@ -44,7 +44,7 @@ source @p10kTheme@
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 alias ffzf='fzf | xargs cat | wl-copy'
-alias wt='ya tool arc-wt'
+alias wt='arc wt'
 
 gowt() {
   if (( $# > 1 )) || [[ $# == 1 && -z "$1" ]]; then

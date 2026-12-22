@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  pkgsUnstable,
   ...
 }:
 let 
@@ -74,6 +75,12 @@ in {
     k02 = "ergohaven";
     k03 = "ergohaven";
   };
+
+  # Portal 1.5.0 fixes screencopy freezes after buffer exhaustion.
+  # Home Manager 26.05 still passes a hyprland override that 1.5.0 no longer accepts.
+  wayland.windowManager.hyprland.portalPackage = lib.mkIf (!config.submoduleSupport.enable) (
+    lib.makeOverridable ({ hyprland ? null }: pkgsUnstable.xdg-desktop-portal-hyprland) { }
+  );
 
   my.hyprland = {
     enable = true;
@@ -164,6 +171,12 @@ in {
 
     pkgs.slurp # Нужен для выбора области экрана в некоторых композиторах
   ];
+
+  # Keep new worktrees alongside existing ones for gowt and Byobu.
+  xdg.configFile."arc/config".text = ''
+    [worktree]
+        base-dir = ~/arcadia-wt
+  '';
 
   xdg.desktopEntries.lastochka-byobu = {
     name = "Lastochka Byobu";
